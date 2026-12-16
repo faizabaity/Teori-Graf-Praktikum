@@ -21,14 +21,13 @@ Aturan pohon:
 
 ### File
 
-- `lis_tree.py`: program utama, berisi pembangun pohon, DFS pencari jalur, visualisasi `matplotlib`, dan menu interaktif.
+- `lmis_tree.py`: program utama, berisi pembangun pohon, DFS pencari jalur, visualisasi `matplotlib`, dan menu interaktif.
 
 ### Persiapan
 
 ```
 pip install matplotlib
 ```
-`matplotlib` hanya dibutuhkan untuk fitur gambar pohon. Fitur lainnya tetap berjalan tanpa `matplotlib`.
 
 ### Langkah Menjalankan (Soal 1)
 
