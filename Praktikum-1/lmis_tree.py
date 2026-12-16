@@ -1,12 +1,12 @@
 """
-Largest Monotonically Increasing Subsequence (LIS) dengan pendekatan TREE.
+Largest Monotonically Increasing Subsequence (LMIS) dengan pendekatan TREE.
 
 Aturan tree (sesuai gambar):
 - Root kosong.
 - Anak root = semua elemen deret (urutan asli).
 - Anak dari sebuah node = elemen-elemen yang LETAKNYA SETELAH node itu
   di deret dan NILAINYA LEBIH BESAR.
-- Path terpanjang dari root ke daun = LIS.
+- Path terpanjang dari root ke daun = LMIS.
 """
 
 import sys
@@ -74,8 +74,8 @@ def count_nodes(node):
     return 1 + sum(count_nodes(c) for c in node.children)
 
 
-def lis_dp(seq, strict=True):
-    """Pembanding: LIS dengan Dynamic Programming O(n^2) untuk verifikasi."""
+def lmis_dp(seq, strict=True):
+    """Pembanding: LMIS dengan Dynamic Programming O(n^2) untuk verifikasi."""
     n = len(seq)
     if n == 0:
         return 0
@@ -115,23 +115,23 @@ def hitung_posisi(root):
     return pos
 
 
-def tandai_lis(root, max_len):
-    """Kembalikan kumpulan id node yang berada di salah satu jalur LIS."""
-    di_lis = set()
+def tandai_lmis(root, max_len):
+    """Kembalikan kumpulan id node yang berada di salah satu jalur LMIS."""
+    di_lmis = set()
 
     def walk(node, depth):
         # h = jumlah node pada rantai terpanjang ke bawah (termasuk node ini)
         h = 1 + max((walk(c, depth + 1) for c in node.children), default=0)
         if depth + h - 1 == max_len:  # node ini dilewati jalur terpanjang
-            di_lis.add(id(node))
+            di_lmis.add(id(node))
         return h
 
     walk(root, 0)
-    return di_lis
+    return di_lmis
 
 
 def gambar_tree(seq, strict=True, simpan=None, tampilkan=True):
-    """Gambar tree. LIS diberi warna merah.
+    """Gambar tree. LMIS diberi warna merah.
     simpan   : nama file PNG (opsional), mis. "tree.png"
     tampilkan: True -> buka jendela gambar
     """
@@ -149,7 +149,7 @@ def gambar_tree(seq, strict=True, simpan=None, tampilkan=True):
 
     max_len = max(len(p) for p in all_paths(root))
     pos = hitung_posisi(root)
-    di_lis = tandai_lis(root, max_len)
+    di_lmis = tandai_lmis(root, max_len)
 
     lebar = max(8, len([1 for _ in pos]) * 0.35)
     fig, ax = plt.subplots(figsize=(min(lebar, 24), 7))
@@ -159,7 +159,7 @@ def gambar_tree(seq, strict=True, simpan=None, tampilkan=True):
         for c in node.children:
             x1, y1 = pos[id(node)]
             x2, y2 = pos[id(c)]
-            merah = id(node) in di_lis and id(c) in di_lis
+            merah = id(node) in di_lmis and id(c) in di_lmis
             ax.plot([x1, x2], [y1, y2],
                     color="crimson" if merah else "gray",
                     linewidth=2.2 if merah else 1, zorder=1)
@@ -169,7 +169,7 @@ def gambar_tree(seq, strict=True, simpan=None, tampilkan=True):
     # 2) Gambar node (lingkaran + angka)
     def titik(node):
         x, y = pos[id(node)]
-        merah = id(node) in di_lis
+        merah = id(node) in di_lmis
         ax.scatter(x, y, s=650, zorder=2,
                    facecolor="salmon" if merah else "white",
                    edgecolor="crimson" if merah else "black")
@@ -179,7 +179,7 @@ def gambar_tree(seq, strict=True, simpan=None, tampilkan=True):
             titik(c)
     titik(root)
 
-    ax.set_title(f"Tree LIS dari {seq}  |  Panjang LIS = {max_len}  (jalur merah)")
+    ax.set_title(f"Tree LMIS dari {seq}  |  Panjang LMIS = {max_len}  (jalur merah)")
     ax.axis("off")
     fig.tight_layout()
 
@@ -204,7 +204,7 @@ def solve(seq, strict=True, show_tree=True, show_all=False):
         root = build_tree(seq, strict)
     except TreeTerlaluBesar as e:
         print(e)
-        print(f"Sebagai pembanding, panjang LIS (via DP) = {lis_dp(seq, strict)}")
+        print(f"Sebagai pembanding, panjang LMIS (via DP) = {lmis_dp(seq, strict)}")
         return
     paths = all_paths(root)
     max_len = max(len(p) for p in paths)
@@ -224,12 +224,12 @@ def solve(seq, strict=True, show_tree=True, show_all=False):
         for p in paths:
             print(" ->".join(f" {x}" for x in p))
     print(f"\n=== HASIL ===")
-    print(f"Panjang LIS : {max_len}")
-    print(f"LIS pertama : {best[0]}")
-    print(f"Semua LIS   : {len(best)} solusi")
+    print(f"Panjang LMIS : {max_len}")
+    print(f"LMIS pertama : {best[0]}")
+    print(f"Semua LMIS   : {len(best)} solusi")
     for b in best:
         print("   ", b)
-    print(f"Verifikasi DP: {'COCOK' if lis_dp(seq, strict) == max_len else 'BEDA'}")
+    print(f"Verifikasi DP: {'COCOK' if lmis_dp(seq, strict) == max_len else 'BEDA'}")
 
 
 def menu():
@@ -237,7 +237,7 @@ def menu():
     strict, show_tree, show_all = True, True, False
     while True:
         print("\n" + "=" * 40)
-        print(" LIS dengan TREE")
+        print(" LMIS dengan TREE")
         print("=" * 40)
         print(f"Deret saat ini: {seq}")
         print("1. Jalankan")

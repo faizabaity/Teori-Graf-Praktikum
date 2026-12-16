@@ -32,8 +32,8 @@ pip install matplotlib
 ### Langkah Menjalankan (Soal 1)
 
 ```
-python lis_tree.py          # menjalankan mode menu interaktif
-python lis_tree.py --demo   # langsung menampilkan hasil untuk urutan pada soal
+python lmis_tree.py          # menjalankan mode menu interaktif
+python lmis_tree.py --demo   # langsung menampilkan hasil untuk urutan pada soal
 ```
 
 Menu interaktif:
